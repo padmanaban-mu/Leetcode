@@ -1,14 +1,14 @@
 class Solution {
-    static ArrayList<List<Integer>>ans=new ArrayList<>();
-    static ArrayList<Integer>list=new ArrayList<>();
+    static List<List<Integer>>ans;
+    static List<Integer>list;
     public List<List<Integer>> permute(int[] nums) {
-        ans.clear();
-        list.clear();
-        boolean []used=new boolean[nums.length];
+        ans=new ArrayList<>();
+        list=new ArrayList<>();
+        boolean used[]=new boolean[nums.length];
         permutations(nums,used);
         return ans;
     }
-    public static void permutations(int[]nums,boolean []used){
+    public static void permutations(int nums[],boolean used[]){
         if(list.size()==nums.length){
             ans.add(new ArrayList<>(list));
             return;
@@ -20,8 +20,8 @@ class Solution {
             used[i]=true;
             list.add(nums[i]);
             permutations(nums,used);
-            list.remove(list.size()-1);
-            used[i]=false;
-        }
+            list.remove(list.size()-1);  
+            used[i]=false; 
+        } 
     }
 }
