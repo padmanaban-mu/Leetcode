@@ -4,18 +4,17 @@ class Solution {
     public List<List<Integer>> subsets(int[] nums) {
         list.clear();
         ans.clear();
-      
+    
 	    findSolution(0,nums);
 	   return ans;
     }
 	public static void findSolution(int index,int nums[]){
-	    if(index==nums.length){
 	    ans.add(new ArrayList<>(list));
-	    return;
-	    }
-	    list.add(nums[index]);
-	        findSolution(index+1,nums);
+        for(int i=index;i<nums.length;i++){
+	    list.add(nums[i]);
+	        findSolution(i+1,nums);
 	        list.remove(list.size()-1);
-	        findSolution(index+1,nums);
+	        
 	    }
+}
 }
