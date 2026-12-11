@@ -1,21 +1,17 @@
 class Solution {
-    static int m;
-    static int n;
     public int[][] highestPeak(int[][] isWater) {
-        m=isWater.length;
-        n=isWater[0].length;
-       return bfs(isWater);
-       
-   }
-    public static int[][] bfs(int[][] grid){
-        int [][]distance=new int[m][n];
-        boolean [][]visited=new boolean[m][n];
+        int m=isWater.length;
+        int n=isWater[0].length;
         Queue<int[]>queue=new LinkedList<>();
+        int distance[][]=new int[m][n];
+        for(int i=0;i<m;i++){
+            Arrays.fill(distance[i],-1);
+        }
         for(int i=0;i<m;i++){
             for(int j=0;j<n;j++){
-                if(grid[i][j]==1){
+                if(isWater[i][j]==1){
                     queue.add(new int[]{i,j});
-                    visited[i][j]=true;
+                    distance[i][j]=0;
                 }
             }
         }
@@ -23,23 +19,19 @@ class Solution {
             int current[]=queue.poll();
             int i=current[0];
             int j=current[1];
-           if(i+1<m&&!visited[i+1][j]){
-                visited[i+1][j]=true;
+            if(i+1<m&&distance[i+1][j]==-1){
                 distance[i+1][j]=distance[i][j]+1;
                 queue.add(new int[]{i+1,j});
             }
-            if(i-1>=0&&!visited[i-1][j]){
-                visited[i-1][j]=true;
-                distance[i-1][j]=distance[i][j]+1;
-                queue.add(new int[]{i-1,j});
-            }
-            if(j+1<n&&!visited[i][j+1]){
-                visited[i][j+1]=true;
+            if(j+1<n&&distance[i][j+1]==-1){
                 distance[i][j+1]=distance[i][j]+1;
                 queue.add(new int[]{i,j+1});
             }
-            if(j-1>=0&&!visited[i][j-1]){
-                visited[i][j-1]=true;
+            if(i-1>=0&&distance[i-1][j]==-1){
+                distance[i-1][j]=distance[i][j]+1;
+                queue.add(new int[]{i-1,j});
+            }
+            if(j-1>=0&&distance[i][j-1]==-1){
                 distance[i][j-1]=distance[i][j]+1;
                 queue.add(new int[]{i,j-1});
             }
